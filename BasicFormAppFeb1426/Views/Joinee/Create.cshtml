@@ -1,0 +1,29 @@
+﻿@model Joiners
+
+<h3>Application Form</h3>
+
+<form asp-action="Create" method="post">
+    <div class="mb-2">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label>Location</label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label>Date</label>
+        <input asp-for="Date" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label>Time</label>
+        <input asp-for="Time" class="form-control"/>
+        <span asp-validation-for="Time" class="text-danger"></span>
+    </div>
+    <button class="btn btn-success">Submit</button>
+
+
+</form>

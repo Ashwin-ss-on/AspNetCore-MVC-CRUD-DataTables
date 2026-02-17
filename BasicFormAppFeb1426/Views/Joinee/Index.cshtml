@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Joiners>
+
+<h3>List of Joinees</h3>
+
+<a asp-action="Create" class="btn btn-primary mb-2">Join</a>
+
+<table id="table" class="table table-bordered">
+    <thead>
+   <tr>
+        <th class="text-center">ID</th>
+        <th class="text-center">NAME</th>
+        <th class="text-center">LOCATION</th>
+        <th class="text-center">DATE</th>
+        <th class="text-center">TIME</th>
+        <th class="text-center">ACTION</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.Name</td>
+            <td>@s.Location</td>
+            <td>@s.Date</td>
+            <td>@s.Time</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-warning" data-toggle="tooltip" data-placement="top" title="Edit"><i class="bi bi-pencil"></i></a>
+                <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-danger" data-toggle="tooltip" data-placement="top" title="Delete"><i class="bi bi-trash"></i></a>
+            </td>
+
+        </tr>
+    }
+    </tbody>
+
+
+</table>
+@section Scripts{
+    <script>
+        $('.table').DataTable();
+
+    </script>
+
+}
